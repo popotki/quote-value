@@ -151,6 +151,25 @@ def analyse(fixture, soft_book, sharp_book):
     return out
 
 
+def diagnostic(fixture, soft_book, sharp_book):
+    """Riepilogo per verificare a occhio che le quote siano lette bene."""
+    compared = 0
+    for market_id, outcomes in MARKETS:
+        ok = all(price(soft_book, market_id, o) and price(sharp_book, market_id, o) for o, _, _ in outcomes)
+        compared += 1 if ok else 0
+    trio = [101, 102, 103]
+    return {
+        "partita": fixture["name"],
+        "mercatiConfrontati": compared,
+        "lottomatica1X2": [price(soft_book, 101, o) for o in trio],
+        "pinnacle1X2": [price(sharp_book, 101, o) for o in trio],
+        "lottomaticaOver25": [price(soft_book, 1010, o) for o in (1010, 1011)],
+        "pinnacleOver25": [price(sharp_book, 1010, o) for o in (1010, 1011)],
+        "mercatiLottomatica": len((soft_book.get("markets") or {})),
+        "mercatiPinnacle": len((sharp_book.get("markets") or {})),
+    }
+
+
 def fixture_info(f):
     fid = f.get("fixtureId") or f.get("id")
     home = f.get("participant1Name") or f.get("homeName") or "?"
@@ -218,7 +237,7 @@ def main():
         max_fixtures = max(0, min(max_fixtures, room))
     infos = infos[:max_fixtures]
 
-    signals, checked, missing = [], 0, []
+    signals, checked, missing, controlli = [], 0, [], []
     for fx in infos:
         time.sleep(1.2)  # il limite di velocita' per endpoint conta anche le chiamate respinte
         resp = http_get("/odds", {"fixtureId": fx["id"]}, key)
@@ -231,6 +250,7 @@ def main():
             continue
         checked += 1
         signals.extend(analyse(fx, soft, sharp))
+        controlli.append(diagnostic(fx, soft, sharp))
 
     signals.sort(key=lambda s: s["valore"], reverse=True)
     acc2 = http_get("/account", {}, key)
@@ -239,6 +259,7 @@ def main():
         "partiteControllate": checked,
         "partiteSenzaQuote": missing,
         "quota": {"usate": find_key(acc2, "request_count"), "limite": find_key(acc2, "request_limit")},
+        "controlli": controlli,
         "segnali": signals,
     }
     os.makedirs("docs", exist_ok=True)
