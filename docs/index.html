@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Serie A: valore</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#14181f;--mut:#667085;--bd:#e4e7ec;--ok:#0f7b45;--mid:#9a6700;--hi:#b42318;--acc:#1d4ed8}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1116;--card:#171b22;--tx:#eef1f6;--mut:#98a2b3;--bd:#262c36;--ok:#4ade80;--mid:#fbbf24;--hi:#f87171;--acc:#7aa2ff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px;max-width:640px;margin:0 auto}
+h1{font-size:20px;margin:4px 0 2px}
+.sub{color:var(--mut);font-size:13px;margin-bottom:10px}
+.warn{background:var(--card);border:1px solid var(--bd);border-left:4px solid var(--mid);border-radius:8px;padding:8px 10px;font-size:13px;margin-bottom:10px}
+.filters{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:10px;margin-bottom:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.filters label{font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:3px}
+.filters input,.filters select{font:inherit;padding:7px;border:1px solid var(--bd);border-radius:6px;background:var(--bg);color:var(--tx);min-width:0}
+.full{grid-column:1/-1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:11px 12px;margin-bottom:8px}
+.top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.match{font-weight:600}
+.when{color:var(--mut);font-size:12px}
+.pick{margin:6px 0 2px;font-size:15px}
+.odd{font-size:22px;font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--mut)}
+.badge{font-weight:600;border-radius:6px;padding:2px 7px;font-size:12px;border:1px solid currentColor}
+.b-basso{color:var(--ok)}.b-medio{color:var(--mid)}.b-alto{color:var(--hi)}
+.val{color:var(--ok);font-weight:700}
+.stake{margin-top:6px;font-size:13px;color:var(--tx)}
+.empty,.err{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;color:var(--mut)}
+.foot{color:var(--mut);font-size:12px;margin:12px 0 30px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<h1>Quote Serie A: valore</h1>
+<div class="sub" id="meta">Caricamento…</div>
+<div class="warn">Prima di giocare controlla formazioni e assenze, e riconfronta la quota sul sito di Lottomatica: le quote cambiano. Questa pagina non garantisce guadagni.</div>
+
+<div class="filters">
+  <label>Valore minimo
+    <select id="fEdge"><option value="0.02">+2%</option><option value="0.03" selected>+3%</option><option value="0.05">+5%</option><option value="0.08">+8%</option></select>
+  </label>
+  <label>Ordina per
+    <select id="fSort"><option value="valore">Valore</option><option value="prob">Probabilità reale</option><option value="inizio">Data partita</option></select>
+  </label>
+  <label>Quota minima<input id="fMin" type="number" step="0.05" value="1.30" inputmode="decimal"></label>
+  <label>Quota massima<input id="fMax" type="number" step="0.05" value="3.50" inputmode="decimal"></label>
+  <label class="full">Budget totale (€), per calcolare le puntate<input id="fBank" type="number" step="10" min="0" placeholder="es. 200" inputmode="decimal"></label>
+  <div class="full chips" id="chips">
+    <button class="chip" data-r="basso" aria-pressed="true">Rischio basso</button>
+    <button class="chip" data-r="medio" aria-pressed="true">Medio</button>
+    <button class="chip" data-r="alto" aria-pressed="true">Alto</button>
+  </div>
+</div>
+
+<div id="list"></div>
+<div class="foot" id="foot"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+let DATA=null;
+const risk={basso:true,medio:true,alto:true};
+const pct=x=>(x*100).toFixed(1).replace('.',',')+'%';
+const num=x=>Number(x).toFixed(2).replace('.',',');
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function fmtDate(s){
+  if(!s)return '';
+  const d=new Date(s); if(isNaN(d))return s;
+  return d.toLocaleString('it-IT',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+}
+function age(s){
+  const m=Math.round((Date.now()-new Date(s))/60000);
+  if(m<60)return m+' min fa';
+  const h=Math.round(m/60);
+  return h<48?h+' h fa':Math.round(h/24)+' giorni fa';
+}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+function render(){
+  const list=$('list'); list.replaceChildren();
+  if(!DATA)return;
+  const minE=+$('fEdge').value, lo=+$('fMin').value||0, hi=+$('fMax').value||99, bank=+$('fBank').value||0;
+  store('qv_bank',$('fBank').value); store('qv_edge',$('fEdge').value);
+  let s=DATA.segnali.filter(x=>x.valore>=minE&&x.quota>=lo&&x.quota<=hi&&risk[x.rischio]);
+  const k=$('fSort').value;
+  s.sort((a,b)=>k==='valore'?b.valore-a.valore:k==='prob'?b.probReale-a.probReale:String(a.inizio).localeCompare(String(b.inizio)));
+  if(!s.length){
+    list.append(el('div','empty',DATA.partiteControllate
+      ? 'Nessuna giocata supera i filtri. È normale: il valore vero è raro. Prova ad abbassare il valore minimo.'
+      : 'Nessuna partita controllata nell’ultimo aggiornamento.'));
+    return;
+  }
+  for(const x of s){
+    const c=el('div','card');
+    const top=el('div','top');
+    const l=el('div');
+    l.append(el('div','match',x.partita),el('div','when',fmtDate(x.inizio)));
+    const r=el('div','badge b-'+x.rischio,'Rischio '+x.rischio);
+    top.append(l,r);
+    const pick=el('div','pick');
+    pick.append(document.createTextNode(x.mercato+' · '+x.esito+'  '));
+    pick.append(el('span','odd',num(x.quota)));
+    const row=el('div','row');
+    row.append(el('span','val','Valore +'+pct(x.valore).replace('+','')),
+               el('span',null,'Prob. reale '+pct(x.probReale)),
+               el('span',null,'Quota equa '+num(x.quotaEqua)),
+               el('span',null,'Pinnacle '+num(x.quotaPinnacle)));
+    c.append(top,pick,row);
+    const st=el('div','stake');
+    st.textContent='Puntata suggerita: '+x.puntataPct.toFixed(2).replace('.',',')+'% del budget'
+      +(bank?' ≈ '+(bank*x.puntataPct/100).toFixed(2).replace('.',',')+' €':'');
+    c.append(st);
+    list.append(c);
+  }
+}
+
+async function init(){
+  const b=load('qv_bank'); if(b)$('fBank').value=b;
+  const e=load('qv_edge'); if(e)$('fEdge').value=e;
+  try{
+    const r=await fetch('data.json?'+Date.now()); if(!r.ok)throw new Error(r.status);
+    DATA=await r.json();
+  }catch(err){
+    $('meta').textContent='';
+    $('list').append(el('div','err','Dati non ancora disponibili. Lancia il workflow “Aggiorna quote” su GitHub (Actions → Run workflow).'));
+    return;
+  }
+  const q=DATA.quota||{};
+  $('meta').textContent='Aggiornato '+age(DATA.generatoIl)+' · '+DATA.partiteControllate+' partite controllate'
+    +(q.limite?' · richieste API '+q.usate+'/'+q.limite:'');
+  const foot=$('foot');
+  foot.textContent='Valore = quota di Lottomatica contro la probabilità di Pinnacle senza margine. Puntata: Kelly a un quarto, tetto 2% del budget.';
+  if(DATA.partiteSenzaQuote&&DATA.partiteSenzaQuote.length)
+    foot.append(document.createElement('br'),document.createTextNode('Senza quote Lottomatica/Pinnacle: '+DATA.partiteSenzaQuote.join(', ')));
+  render();
+}
+['fEdge','fSort','fMin','fMax','fBank'].forEach(i=>$(i).addEventListener('input',render));
+document.querySelectorAll('#chips .chip').forEach(b=>b.addEventListener('click',()=>{
+  const k=b.dataset.r; risk[k]=!risk[k]; b.setAttribute('aria-pressed',risk[k]); render();
+}));
+init();
+</script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+name: Aggiorna quote
+
+on:
+  schedule:
+    - cron: "0 7 * * 2,5"      # martedi e venerdi, 07:00 UTC
+  workflow_dispatch:
+    inputs:
+      max_fixtures:
+        description: "Numero massimo di partite da controllare (1 richiesta ciascuna)"
+        default: "10"
+      days_ahead:
+        description: "Giorni in avanti"
+        default: "5"
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test del calcolo (senza rete)
+        run: python3 fetch_odds.py --selftest
+      - name: Scarica quote e calcola
+        env:
+          ODDSPAPI_KEY: ${{ secrets.ODDSPAPI_KEY }}
+          MAX_FIXTURES: ${{ github.event.inputs.max_fixtures || '10' }}
+          DAYS_AHEAD: ${{ github.event.inputs.days_ahead || '5' }}
+        run: python3 fetch_odds.py
+      - name: Salva i risultati
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/data.json
+          git diff --cached --quiet || git commit -m "Aggiorna quote"
+          git push
