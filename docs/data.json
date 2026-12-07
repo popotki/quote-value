@@ -1,10 +1,84 @@
 {
- "generatoIl": "2026-12-07T16:33:43+00:00",
- "partiteControllate": 2,
+ "generatoIl": "2026-12-07T16:42:39+00:00",
+ "partiteControllate": 3,
  "partiteSenzaQuote": [],
  "quota": {
-  "usate": 3,
+  "usate": 7,
   "limite": 250
  },
+ "controlli": [
+  {
+   "partita": "Venezia FC - Sassuolo Calcio",
+   "mercatiConfrontati": 4,
+   "lottomatica1X2": [
+    2.35,
+    3.3,
+    3.1
+   ],
+   "pinnacle1X2": [
+    2.39,
+    3.35,
+    3.25
+   ],
+   "lottomaticaOver25": [
+    1.83,
+    1.87
+   ],
+   "pinnacleOver25": [
+    1.909,
+    2.0
+   ],
+   "mercatiLottomatica": 103,
+   "mercatiPinnacle": 111
+  },
+  {
+   "partita": "ACF Fiorentina - Cagliari Calcio",
+   "mercatiConfrontati": 4,
+   "lottomatica1X2": [
+    1.72,
+    3.75,
+    4.85
+   ],
+   "pinnacle1X2": [
+    1.724,
+    3.96,
+    5.03
+   ],
+   "lottomaticaOver25": [
+    1.72,
+    2.0
+   ],
+   "pinnacleOver25": [
+    1.813,
+    2.09
+   ],
+   "mercatiLottomatica": 104,
+   "mercatiPinnacle": 103
+  },
+  {
+   "partita": "Udinese Calcio - Frosinone Calcio",
+   "mercatiConfrontati": 4,
+   "lottomatica1X2": [
+    3.15,
+    3.7,
+    2.1
+   ],
+   "pinnacle1X2": [
+    3.19,
+    3.95,
+    2.15
+   ],
+   "lottomaticaOver25": [
+    1.45,
+    2.55
+   ],
+   "pinnacleOver25": [
+    1.507,
+    2.68
+   ],
+   "mercatiLottomatica": 31,
+   "mercatiPinnacle": 76
+  }
+ ],
  "segnali": []
 }
