@@ -160,6 +160,7 @@ def diagnostic(fixture, soft_book, sharp_book):
     trio = [101, 102, 103]
     return {
         "partita": fixture["name"],
+        "inizio": fixture["start"],
         "mercatiConfrontati": compared,
         "lottomatica1X2": [price(soft_book, 101, o) for o in trio],
         "pinnacle1X2": [price(sharp_book, 101, o) for o in trio],
