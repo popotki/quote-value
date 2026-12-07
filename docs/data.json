@@ -1,7 +1,10 @@
 {
- "generatoIl": "2026-12-07T00:00:00+00:00",
- "partiteControllate": 0,
+ "generatoIl": "2026-12-07T16:33:43+00:00",
+ "partiteControllate": 2,
  "partiteSenzaQuote": [],
- "quota": {"usate": null, "limite": null},
+ "quota": {
+  "usate": 3,
+  "limite": 250
+ },
  "segnali": []
 }
