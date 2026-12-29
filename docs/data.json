@@ -1,261 +1,113 @@
 {
- "generatoIl": "2026-12-18T13:28:48+00:00",
- "partiteControllate": 10,
- "partiteSenzaQuote": [],
+ "generatoIl": "2026-12-29T15:30:21+00:00",
+ "partiteControllate": 4,
+ "partiteSenzaQuote": [
+  "AC Monza - AC Milan"
+ ],
  "quota": {
-  "usate": 56,
+  "usate": 64,
   "limite": 250
  },
  "controlli": [
   {
-   "partita": "Frosinone Calcio - Lazio Rome",
-   "inizio": "2026-12-18T17:30:00.000Z",
-   "mercatiConfrontati": 5,
+   "partita": "Cagliari Calcio - Genoa CFC",
+   "inizio": "2027-01-02T11:30:00.000Z",
+   "mercatiConfrontati": 3,
    "lottomatica1X2": [
-    3.2,
-    3.85,
-    2.05
+    2.7,
+    2.9,
+    2.9
    ],
    "pinnacle1X2": [
-    3.29,
-    4.01,
-    2.12
+    2.79,
+    3.03,
+    2.93
    ],
    "lottomaticaOver25": [
-    1.33,
-    3.0
+    2.5,
+    1.47
    ],
    "pinnacleOver25": [
-    1.393,
-    3.07
+    2.55,
+    1.552
    ],
-   "mercatiLottomatica": 115,
-   "mercatiPinnacle": 116
+   "mercatiLottomatica": 30,
+   "mercatiPinnacle": 91
   },
   {
-   "partita": "US Lecce - Inter Milano",
-   "inizio": "2026-12-18T19:45:00.000Z",
-   "mercatiConfrontati": 4,
+   "partita": "ACF Fiorentina - Lazio Rome",
+   "inizio": "2027-01-02T14:00:00.000Z",
+   "mercatiConfrontati": 0,
    "lottomatica1X2": [
-    9.5,
-    6.0,
-    1.28
-   ],
-   "pinnacle1X2": [
-    10.52,
-    6.21,
-    1.289
-   ],
-   "lottomaticaOver25": [
-    1.45,
-    2.55
-   ],
-   "pinnacleOver25": [
-    1.476,
-    2.73
-   ],
-   "mercatiLottomatica": 122,
-   "mercatiPinnacle": 112
-  },
-  {
-   "partita": "Sassuolo Calcio - Parma Calcio",
-   "inizio": "2026-12-19T14:00:00.000Z",
-   "mercatiConfrontati": 4,
-   "lottomatica1X2": [
-    1.9,
-    3.6,
-    4.0
-   ],
-   "pinnacle1X2": [
-    1.917,
-    3.73,
-    4.12
-   ],
-   "lottomaticaOver25": [
-    1.75,
-    1.97
-   ],
-   "pinnacleOver25": [
-    1.877,
+    null,
+    3.7,
     2.0
    ],
-   "mercatiLottomatica": 107,
-   "mercatiPinnacle": 104
-  },
-  {
-   "partita": "AC Milan - Como 1907",
-   "inizio": "2026-12-19T17:00:00.000Z",
-   "mercatiConfrontati": 4,
-   "lottomatica1X2": [
-    2.55,
-    3.5,
-    2.6
-   ],
    "pinnacle1X2": [
-    2.6,
-    3.57,
-    2.74
+    3.44,
+    3.92,
+    2.06
    ],
    "lottomaticaOver25": [
-    1.75,
-    1.95
+    null,
+    null
    ],
    "pinnacleOver25": [
-    1.819,
-    2.07
+    1.621,
+    2.39
    ],
-   "mercatiLottomatica": 105,
-   "mercatiPinnacle": 103
+   "mercatiLottomatica": 11,
+   "mercatiPinnacle": 60
   },
   {
-   "partita": "AS Roma - Juventus Turin",
-   "inizio": "2026-12-19T19:45:00.000Z",
-   "mercatiConfrontati": 4,
-   "lottomatica1X2": [
-    1.93,
-    3.5,
-    3.85
-   ],
-   "pinnacle1X2": [
-    1.97,
-    3.59,
-    4.06
-   ],
-   "lottomaticaOver25": [
-    1.65,
-    2.1
-   ],
-   "pinnacleOver25": [
-    1.74,
-    2.18
-   ],
-   "mercatiLottomatica": 109,
-   "mercatiPinnacle": 105
-  },
-  {
-   "partita": "ACF Fiorentina - Bologna FC",
-   "inizio": "2026-12-20T11:30:00.000Z",
+   "partita": "Torino FC - Venezia FC",
+   "inizio": "2027-01-02T14:00:00.000Z",
    "mercatiConfrontati": 4,
    "lottomatica1X2": [
     2.25,
-    3.25,
+    3.2,
     3.25
    ],
    "pinnacle1X2": [
-    2.29,
-    3.4,
-    3.33
+    2.35,
+    3.28,
+    3.34
    ],
    "lottomaticaOver25": [
     1.9,
     1.8
    ],
    "pinnacleOver25": [
-    1.98,
-    1.909
+    2.06,
+    1.84
    ],
-   "mercatiLottomatica": 93,
-   "mercatiPinnacle": 108
+   "mercatiLottomatica": 30,
+   "mercatiPinnacle": 92
   },
   {
-   "partita": "Torino FC - Cagliari Calcio",
-   "inizio": "2026-12-20T14:00:00.000Z",
-   "mercatiConfrontati": 3,
+   "partita": "AS Roma - Frosinone Calcio",
+   "inizio": "2027-01-02T17:00:00.000Z",
+   "mercatiConfrontati": 0,
    "lottomatica1X2": [
-    1.97,
-    3.15,
-    4.25
+    1.43,
+    null,
+    null
    ],
    "pinnacle1X2": [
-    2.02,
-    3.26,
-    4.34
+    1.46,
+    5.63,
+    5.79
    ],
    "lottomaticaOver25": [
-    2.1,
-    1.65
+    null,
+    null
    ],
    "pinnacleOver25": [
-    2.12,
-    1.781
+    null,
+    null
    ],
-   "mercatiLottomatica": 93,
-   "mercatiPinnacle": 104
-  },
-  {
-   "partita": "Venezia FC - AC Monza",
-   "inizio": "2026-12-20T14:00:00.000Z",
-   "mercatiConfrontati": 4,
-   "lottomatica1X2": [
-    2.3,
-    3.3,
-    3.1
-   ],
-   "pinnacle1X2": [
-    2.34,
-    3.41,
-    3.23
-   ],
-   "lottomaticaOver25": [
-    1.8,
-    1.9
-   ],
-   "pinnacleOver25": [
-    1.869,
-    2.0
-   ],
-   "mercatiLottomatica": 96,
-   "mercatiPinnacle": 107
-  },
-  {
-   "partita": "Genoa CFC - Udinese Calcio",
-   "inizio": "2026-12-20T17:00:00.000Z",
-   "mercatiConfrontati": 3,
-   "lottomatica1X2": [
-    2.25,
-    3.0,
-    3.5
-   ],
-   "pinnacle1X2": [
-    2.34,
-    3.07,
-    3.62
-   ],
-   "lottomaticaOver25": [
-    2.25,
-    1.57
-   ],
-   "pinnacleOver25": [
-    2.44,
-    1.606
-   ],
-   "mercatiLottomatica": 91,
-   "mercatiPinnacle": 103
-  },
-  {
-   "partita": "Atalanta BC - SSC Napoli",
-   "inizio": "2026-12-20T19:45:00.000Z",
-   "mercatiConfrontati": 4,
-   "lottomatica1X2": [
-    2.45,
-    3.8,
-    2.55
-   ],
-   "pinnacle1X2": [
-    2.51,
-    3.98,
-    2.63
-   ],
-   "lottomaticaOver25": [
-    1.42,
-    2.6
-   ],
-   "pinnacleOver25": [
-    1.469,
-    2.73
-   ],
-   "mercatiLottomatica": 92,
-   "mercatiPinnacle": 108
+   "mercatiLottomatica": 11,
+   "mercatiPinnacle": 91
   }
  ],
  "segnali": []
